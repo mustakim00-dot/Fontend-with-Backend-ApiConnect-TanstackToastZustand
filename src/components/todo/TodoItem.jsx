@@ -1,8 +1,8 @@
 
-import React, { useState } from 'react';
-import TodoCheckbox from './TodoCheckbox';
-import TodoText from './TodoText';
-import ActionButton from './ActionButton';
+import { useState } from 'react';
+import TodoCheckbox from '../todo/TodoCheckbox';
+import TodoText from '../todo/TodoText';
+import ActionButton from '../utility/ActionButton';
 
 const TodoItem = ({ todo, onToggleTodo, onDeleteTodo, darkMode }) => {
   const [isHovered, setIsHovered] = useState(false);

@@ -1,10 +1,11 @@
 
 import { useEffect, useState } from 'react';
-import AddTodoInput from './AddTodoInput';
-import Header from './Header';
-import TodoActions from './TodoActions';
-import TodoList from './TodoList';
-import TodoStats from './TodoStats';
+import AddTodoInput from '../input/AddTodoInput';
+import TodoActions from '../todo/TodoActions';
+import TodoList from '../todo/TodoList';
+import Header from '../utility/Header';
+import TodoStats from '../utility/TodoStats';
+
 
 const TodoApp = () => {
   const [darkMode, setDarkMode] = useState(false);

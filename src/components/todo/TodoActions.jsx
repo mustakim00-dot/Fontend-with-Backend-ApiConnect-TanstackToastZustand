@@ -1,7 +1,7 @@
 
 import React from 'react';
-import FilterTabs from './FilterTabs';
-import ClearButton from './ClearButton';
+import FilterTabs from '../filter/FilterTabs';
+import ClearButton from '../utility/ClearButton';
 
 const TodoActions = ({ filter, setFilter, onClearCompleted, hasCompleted, darkMode }) => {
   return (

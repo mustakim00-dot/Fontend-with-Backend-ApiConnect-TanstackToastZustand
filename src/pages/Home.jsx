@@ -1,5 +1,5 @@
 
-import TodoApp from "../components/TodoApp";
+import TodoApp from "../components/todoapp/TodoApp";
 
 
 const Home = () => {

@@ -1,6 +1,5 @@
 
-import React from 'react';
-import TodoItem from './TodoItem';
+import TodoItem from '../todo/TodoItem';
 
 const TodoContainer = ({ todo, onToggleTodo, onDeleteTodo, darkMode, index }) => {
   return (
