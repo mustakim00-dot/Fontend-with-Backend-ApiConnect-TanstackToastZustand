@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import AddButton from '../input/AddButton';
 import AddTodoInput from '../input/AddTodoInput';
 import TodoActions from '../todo/TodoActions';
 import TodoList from '../todo/TodoList';
@@ -7,7 +8,8 @@ import Header from '../utility/Header';
 import TodoStats from '../utility/TodoStats';
 
 
-const TodoApp = () => {
+const TodoApp = ({ onAddTodo}) => {
+  const [inputValue, setInputValue] = useState('');
   const [darkMode, setDarkMode] = useState(false);
   const [todos, setTodos] = useState([
     { id: 1, text: 'Learn React Hooks', completed: true },
@@ -58,6 +60,13 @@ const TodoApp = () => {
   const clearCompleted = () => {
     setTodos(todos.filter(todo => !todo.completed));
   };
+
+   const handleSubmit = () => {
+     if (inputValue.trim()) {
+       onAddTodo(inputValue.trim());
+       setInputValue("");
+     }
+   };
 
   return (
     <>
@@ -117,8 +126,13 @@ const TodoApp = () => {
             {/* Input Section */}
             <div className="animate-float">
               <AddTodoInput onAddTodo={addTodo} darkMode={darkMode} />
-              <AddTodoInput onAddTodo={addTodo} darkMode={darkMode} />
+              
             </div>
+          {/* Add Button */}
+          <div>
+            <AddButton onClick={handleSubmit} disabled={!inputValue.trim()} />
+          </div>
+
 
          
 
