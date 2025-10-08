@@ -1,11 +1,34 @@
 
 
 import { useForm } from '@tanstack/react-form';
+import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
+import { Bounce, toast } from "react-toastify";
+import { api } from '../../api/ApiConnect';
+import AddButton from './AddButton';
 
+function FieldInfo({ field }) {
+    return (
+      <>
+        {field.state.meta.isTouched && !field.state.meta.isValid ? (
+          <em className='text-red-500'>{field.state.meta.errors.join(", ")}</em>
+        ) : null}
+        {field.state.meta.isValidating ? "Validating..." : null}
+      </>
+    );
+  }
 const AddTodoInput = ({ onAddTodo, darkMode }) => {
   const [inputValue, setInputValue] = useState('');
   const [isFocused, setIsFocused] = useState(false);
+  
+ const mutation = useMutation({
+   mutationFn: (newTodo) => {
+    //console.log(newTodo);
+    
+     return api.post("/todos", newTodo );
+    
+   },
+ });
 
   // const handleSubmit = () => {
   //   if (inputValue.trim()) {
@@ -20,26 +43,47 @@ const AddTodoInput = ({ onAddTodo, darkMode }) => {
     }
   };
 
-
-  function FieldInfo({ field }) {
-    return (
-      <>
-        {field.state.meta.isTouched && !field.state.meta.isValid ? (
-          <em className='text-red-500'>{field.state.meta.errors.join(", ")}</em>
-        ) : null}
-        {field.state.meta.isValidating ? "Validating..." : null}
-      </>
-    );
-  }
-
    const form = useForm({
      defaultValues: {
        title: "",
        description: "",
      },
-     onSubmit: async ({ value }) => {
-       // Do something with form data
-       console.log(value);
+     onSubmit: ({ value }) => {
+       
+      //console.log(value);
+      mutation.mutate(value);
+      console.log(mutation.data.data);
+
+      if(mutation.isSuccess){
+        toast(mutation.data.data.message, {
+        position: "top-center",
+        autoClose: 2000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+        transition: Bounce,
+      });
+      } else if (mutation.isError) {
+        toast(mutation.error.response.data.message, {
+          position: "top-center",
+          autoClose: 2000,
+          hideProgressBar: false,
+          closeOnClick: false,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "dark",
+          transition: Bounce,
+        });
+      }
+      
+      // Do something with form data
+      //form.clearFieldValues("title");
+      //form.clearFieldValues("description");
+      form.reset();
      },
    });
 
@@ -54,7 +98,7 @@ const AddTodoInput = ({ onAddTodo, darkMode }) => {
         } ${isFocused ? "ring-4 ring-purple-500/30 shadow-2xl" : "shadow-lg"}`}
       >
         {/* From Field */}
-        <form
+        <form 
           onSubmit={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -87,17 +131,21 @@ const AddTodoInput = ({ onAddTodo, darkMode }) => {
 
                     <input
                       type="text"
-                      value={inputValue}
-                      onChange={(e) => setInputValue(e.target.value)}
+                      //value={inputValue}
+                      //onChange={(e) => setInputValue(e.target.value)}
                       onKeyPress={handleKeyPress}
                       onFocus={() => setIsFocused(true)}
-                      onBlur={() => setIsFocused(false)}
+                      //onBlur={() => setIsFocused(false)}
                       placeholder="✨ What needs to be done today ? Title... "
                       className={`w-full px-6 py-4 rounded-2xl border-2 transition-all duration-300 text-lg font-medium placeholder:font-normal ${
                         darkMode
                           ? "border-gray-600 bg-gray-800/60 text-white placeholder-gray-400 focus:border-purple-500 focus:bg-gray-800/80"
                           : "border-gray-200 bg-white/80 text-gray-900 placeholder-gray-500 focus:border-purple-500 focus:bg-white/90"
                       } focus:outline-none focus:ring-4 focus:ring-purple-500/20 backdrop-blur-sm`}
+                      name={field.name}
+                      value={field.state.value}
+                      onBlur={field.handleBlur}
+                      onChange={(e) => field.handleChange(e.target.value)}
                     />
 
                     <FieldInfo field={field} />
@@ -121,17 +169,21 @@ const AddTodoInput = ({ onAddTodo, darkMode }) => {
                   <>
                     <input
                       type="text"
-                      value={inputValue}
-                      onChange={(e) => setInputValue(e.target.value)}
+                      //value={inputValue}
+                      //onChange={(e) => setInputValue(e.target.value)}
                       onKeyPress={handleKeyPress}
                       onFocus={() => setIsFocused(true)}
-                      onBlur={() => setIsFocused(false)}
+                      //onBlur={() => setIsFocused(false)}
                       placeholder="✨ What needs to be done today? Description... "
                       className={`w-full px-6 py-4 rounded-2xl border-2 transition-all duration-300 text-lg font-medium placeholder:font-normal ${
                         darkMode
                           ? "border-gray-600 bg-gray-800/60 text-white placeholder-gray-400 focus:border-purple-500 focus:bg-gray-800/80"
                           : "border-gray-200 bg-white/80 text-gray-900 placeholder-gray-500 focus:border-purple-500 focus:bg-white/90"
                       } focus:outline-none focus:ring-4 focus:ring-purple-500/20 backdrop-blur-sm`}
+                      name={field.name}
+                      value={field.state.value}
+                      onBlur={field.handleBlur}
+                      onChange={(e) => field.handleChange(e.target.value)}
                     />
 
                     <FieldInfo field={field} />
@@ -141,11 +193,13 @@ const AddTodoInput = ({ onAddTodo, darkMode }) => {
             />
           </>
 
-         
+        
 
           {isFocused && (
             <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-purple-500/10 to-pink-500/10 pointer-events-none animate-pulse" />
           )}
+
+          <AddButton />
         </form>
         {/* <AddButton onClick={handleSubmit} disabled={!inputValue.trim()} /> */}
       </div>
