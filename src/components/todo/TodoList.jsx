@@ -1,13 +1,34 @@
 
-import React from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { api } from '../../api/ApiConnect';
 import TodoContainer from '../todoapp/TodoContainer';
 
 const TodoList = ({ todos, filter, onToggleTodo, onDeleteTodo, darkMode }) => {
-  const filteredTodos = todos.filter(todo => {
-    if (filter === 'active') return !todo.completed;
-    if (filter === 'completed') return todo.completed;
-    return true;
+  // const filteredTodos = todos.filter(todo => {
+  //   if (filter === 'active') return !todo.completed;
+  //   if (filter === 'completed') return todo.completed;
+  //   return true;
+  // });
+
+
+  const {isPending, isError, data, error} = useQuery({
+    queryKey: ["todos"],
+    queryFn: ()=> {
+    //  const res = api.get("/todos");
+    //  return res.data;
+    return api.get("/todos");
+    },
   });
+  if(isPending){
+    return <div>Loading...</div>
+  }
+  if(isError){
+    return <div>{error.message}</div>
+  }
+// useEffect(() => {
+//   console.log(data.data.data);
+  
+// },[data])
 
   return (
     <div className={`rounded-3xl shadow-2xl border overflow-hidden backdrop-blur-sm ${
@@ -15,9 +36,9 @@ const TodoList = ({ todos, filter, onToggleTodo, onDeleteTodo, darkMode }) => {
         ? 'bg-gray-800/60 border-gray-600/50 shadow-black/25' 
         : 'bg-white/80 border-white/60 shadow-gray-900/10'
     }`}>
-      {filteredTodos.map((todo, index) => (
+      {data.data.data.map((todo, index) => (
         <TodoContainer 
-          key={todo.id}
+          key={todo._id}
           todo={todo}
           onToggleTodo={onToggleTodo}
           onDeleteTodo={onDeleteTodo}
@@ -25,7 +46,7 @@ const TodoList = ({ todos, filter, onToggleTodo, onDeleteTodo, darkMode }) => {
           index={index}
         />
       ))}
-      {filteredTodos.length === 0 && (
+      {data.data.data.length === 0 && (
         <div className="p-12 text-center">
           <div className="text-6xl mb-4 animate-bounce">🎯</div>
           <p className={`text-xl font-medium ${

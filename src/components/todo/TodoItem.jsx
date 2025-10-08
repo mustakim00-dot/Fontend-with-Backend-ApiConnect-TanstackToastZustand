@@ -23,8 +23,7 @@ const TodoItem = ({ todo, onToggleTodo, onDeleteTodo, darkMode }) => {
           onClick={() => onToggleTodo(todo.id)}
         />
         <TodoText 
-          text={todo.text} 
-          completed={todo.completed} 
+          todo={todo}  
           darkMode={darkMode}
         />
       </div>
