@@ -1,7 +1,12 @@
 
-import React from 'react';
 
 const StatsText = ({ label, value, darkMode, color = 'purple' }) => {
+  // const todos = useTodos((state) => state.todos);
+  // const completedTodos = todos.filter((todos) => todos.isCompleted === true).length;
+  // const activeTodos = todos.filter((todos) => todos.isCompleted === false).length;
+  //console.log(todos);
+  
+
   const colorClasses = {
     purple: 'from-purple-400 to-pink-600',
     blue: 'from-blue-400 to-indigo-600',

@@ -1,11 +1,21 @@
 
-import React from 'react';
+import { useTodos } from '../../hooks/useTodos';
 import StatsText from './StatsText';
 
-const TodoStats = ({ todos, darkMode }) => {
-  const totalTodos = todos.length;
-  const completedTodos = todos.filter(todo => todo.completed).length;
+// todos,
+const TodoStats = ({  darkMode }) => {
+   const todos = useTodos((state) => state.todos); //Zustand useTodos hook use
+  const totalTodos  = todos.length;
+  const completedTodos = todos.filter((todos) => todos.isComplete).length;
   const activeTodos = totalTodos - completedTodos;
+  //console.log(todos);
+  
+
+  //const totalTodos  = todos.filter((todos) => todos.isComplete === true).length;
+
+  // const totalTodos = todos.length;
+  // const completedTodos = todos.filter(todo => todo.completed).length;
+  // const activeTodos = totalTodos - completedTodos;
 
   return (
     <div className={`grid grid-cols-3 gap-8 p-6 rounded-2xl backdrop-blur-sm border ${

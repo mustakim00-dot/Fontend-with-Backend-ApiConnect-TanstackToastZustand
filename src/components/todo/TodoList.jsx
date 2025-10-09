@@ -4,6 +4,7 @@ import { api } from '../../api/ApiConnect';
 import Loading from '../shared/Loading';
 import Process from '../shared/Process';
 import TodoContainer from '../todoapp/TodoContainer';
+import { useTodos } from '../../hooks/useTodos';
 
 const TodoList = ({ todos, filter, onToggleTodo, onDeleteTodo, darkMode }) => {
   // const filteredTodos = todos.filter(todo => {
@@ -12,8 +13,8 @@ const TodoList = ({ todos, filter, onToggleTodo, onDeleteTodo, darkMode }) => {
   //   return true;
   // });
 
-
-  const {isPending, isError, data, error} = useQuery({
+  const setTodos = useTodos((state) => state.setTodos);
+  const {isPending, isError, data, error,isSuccess} = useQuery({
     queryKey: ["todos"],
     queryFn: ()=> {
     //  const res = api.get("/todos");
@@ -31,6 +32,9 @@ const TodoList = ({ todos, filter, onToggleTodo, onDeleteTodo, darkMode }) => {
   }
   if(isError){
     return <div>{error.message}</div>
+  }
+  if(isSuccess){
+    setTodos(data.data.data);
   }
 // useEffect(() => {
 //   console.log(data.data.data);
