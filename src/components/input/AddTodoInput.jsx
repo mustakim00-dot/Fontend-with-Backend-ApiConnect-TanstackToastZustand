@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Bounce, toast } from "react-toastify";
 import { api } from '../../api/ApiConnect';
 import AddButton from './AddButton';
+import { queryClient } from '../../main';
 
 function FieldInfo({ field }) {
     return (
@@ -23,10 +24,12 @@ const AddTodoInput = ({ onAddTodo, darkMode }) => {
   
  const mutation = useMutation({
    mutationFn: (newTodo) => {
-    //console.log(newTodo);
-    
-     return api.post("/todos", newTodo );
-    
+     //console.log(newTodo);
+     return api.post("/todos", newTodo);
+   },
+   onSuccess: () => {
+     // Invalidate and refetch
+     queryClient.invalidateQueries({ queryKey: ["todos"] });
    },
  });
 

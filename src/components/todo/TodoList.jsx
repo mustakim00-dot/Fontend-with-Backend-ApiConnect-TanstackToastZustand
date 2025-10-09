@@ -1,6 +1,8 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../api/ApiConnect';
+import Loading from '../shared/Loading';
+import Process from '../shared/Process';
 import TodoContainer from '../todoapp/TodoContainer';
 
 const TodoList = ({ todos, filter, onToggleTodo, onDeleteTodo, darkMode }) => {
@@ -20,7 +22,12 @@ const TodoList = ({ todos, filter, onToggleTodo, onDeleteTodo, darkMode }) => {
     },
   });
   if(isPending){
-    return <div>Loading...</div>
+    return (
+      <div>
+        <Loading />
+        <Process />
+      </div>
+    )
   }
   if(isError){
     return <div>{error.message}</div>
