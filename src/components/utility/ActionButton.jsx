@@ -5,9 +5,10 @@ import { api } from "../../api/ApiConnect";
 import { useModal } from "../../hooks/useModal";
 import { useShowModal } from "../../hooks/useShowModal"; // Zustand hook
 import { queryClient } from "../../main";
-import Modals from "../modals/Modals";
-import ModalHeader from "../modals/ModalHeader";
+import EditTodoInput from "../input/EditTodoInput";
 import ModalContent from "../modals/ModalContent";
+import ModalHeader from "../modals/ModalHeader";
+import Modals from "../modals/Modals";
 // import { Modal } from "../../modal/Modal";
 // import { ModalFooter } from "../../modal/ModalFooter";
 // import { ModalHeader } from "../../modal/ModalHeader";
@@ -108,11 +109,11 @@ const ActionButton = ({
       <Modals>
         <ModalHeader>
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
-            Sign in to our platform
+            Edit Todo input
           </h3>
         </ModalHeader>
         <ModalContent>
-          <p>Mustakim</p>
+          <EditTodoInput />
         </ModalContent>
       </Modals>
 

@@ -116,7 +116,7 @@ const AddTodoInput = ({ onAddTodo, darkMode }) => {
             //e.stopPropagation();
             form.handleSubmit();
           }}
-          className="relative flex-1"
+          className="relative flex flex-col gap-4 my-4"
         >
 
 
