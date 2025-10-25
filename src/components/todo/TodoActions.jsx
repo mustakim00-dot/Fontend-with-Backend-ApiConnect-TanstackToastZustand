@@ -11,6 +11,7 @@ const TodoActions = ({ filter, setFilter, onClearCompleted, hasCompleted, darkMo
         onClick={onClearCompleted} 
         hasCompleted={hasCompleted}
         darkMode={darkMode}
+        AllActionType="AllDelete"
       />
     </div>
   );

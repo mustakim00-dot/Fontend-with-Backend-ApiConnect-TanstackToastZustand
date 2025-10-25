@@ -5,8 +5,8 @@ import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Bounce, toast } from "react-toastify";
 import { api } from '../../api/ApiConnect';
-import AddButton from './AddButton';
 import { queryClient } from '../../main';
+import AddButton from './AddButton';
 
 function FieldInfo({ field }) {
     return (
@@ -23,13 +23,34 @@ const AddTodoInput = ({ onAddTodo, darkMode }) => {
   const [isFocused, setIsFocused] = useState(false);
   
  const mutation = useMutation({
-   mutationFn: (newTodo) => {
-     //console.log(newTodo);
-     return api.post("/todos", newTodo);
-   },
-   onSuccess: () => {
+   mutationFn: (newTodo) =>  api.post("/todos", newTodo),
+   onSuccess: (res) => {
      // Invalidate and refetch
      queryClient.invalidateQueries({ queryKey: ["todos"] });
+      toast(res.data.message || "Todo added successfully!", {
+        position: "top-center",
+        autoClose: 2000,
+        // hideProgressBar: false,
+        // closeOnClick: false,
+        // pauseOnHover: true,
+        // draggable: true,
+        // progress: undefined,
+        theme: "dark",
+        transition: Bounce,
+      })
+   },
+   onError: (error) => {
+      toast(error.response?.data?.message || "Failed to add todo", {
+        position: "top-center",
+        autoClose: 2000,
+        // hideProgressBar: false,
+        // closeOnClick: false,
+        // pauseOnHover: true,
+        // draggable: true,
+        // progress: undefined,
+        theme: "dark",
+        transition: Bounce,
+      })
    },
  });
 
@@ -52,36 +73,24 @@ const AddTodoInput = ({ onAddTodo, darkMode }) => {
        description: "",
      },
      onSubmit: ({ value }) => {
-       
-      //console.log(value);
       mutation.mutate(value);
-      console.log(mutation.data.data);
+       //console.log(value);
+      //console.log(mutation.data.data);
 
-      if(mutation.isSuccess){
-        toast(mutation.data.data.message, {
-        position: "top-center",
-        autoClose: 2000,
-        hideProgressBar: false,
-        closeOnClick: false,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "dark",
-        transition: Bounce,
-      });
-      } else if (mutation.isError) {
-        toast(mutation.error.response.data.message, {
-          position: "top-center",
-          autoClose: 2000,
-          hideProgressBar: false,
-          closeOnClick: false,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: "dark",
-          transition: Bounce,
-        });
-      }
+      // if(mutation.isSuccess){
+      // // } else if (mutation.isError) {
+      // //   toast(mutation.error.response.data.message, {
+      // //     position: "top-center",
+      // //     autoClose: 2000,
+      // //     hideProgressBar: false,
+      // //     closeOnClick: false,
+      // //     pauseOnHover: true,
+      // //     draggable: true,
+      // //     progress: undefined,
+      // //     theme: "dark",
+      // //     transition: Bounce,
+      // //   });
+      // }
       
       // Do something with form data
       //form.clearFieldValues("title");
@@ -104,7 +113,7 @@ const AddTodoInput = ({ onAddTodo, darkMode }) => {
         <form 
           onSubmit={(e) => {
             e.preventDefault();
-            e.stopPropagation();
+            //e.stopPropagation();
             form.handleSubmit();
           }}
           className="relative flex-1"
@@ -211,3 +220,134 @@ const AddTodoInput = ({ onAddTodo, darkMode }) => {
 };
 
 export default AddTodoInput;
+
+
+
+
+// import { useForm } from "@tanstack/react-form";
+// import { useMutation } from "@tanstack/react-query";
+// import { Bounce, toast } from "react-toastify";
+// import { api } from "../../api";
+// import { queryClient } from "../../main";
+// import AddButton from "./AddButton";
+
+// function FieldInfo({ field }) {
+//   return (
+//     <>
+//       {field.state.meta.isTouched && !field.state.meta.isValid ? (
+//         <em className="text-red-500">{field.state.meta.errors.join(", ")}</em>
+//       ) : null}
+//       {field.state.meta.isValidating ? "Validating..." : null}
+//     </>
+//   );
+// }
+
+// const AddTodoInput = ({ darkMode }) => {
+//   const mutation = useMutation({
+//     mutationFn: (newTodo) => api.post("/todos", newTodo),
+//     onSuccess: (res) => {
+//       queryClient.invalidateQueries({ queryKey: ["todos"] });
+
+//       toast(res.data.message || "Todo added successfully!", {
+//         position: "top-center",
+//         autoClose: 2000,
+//         theme: "dark",
+//         transition: Bounce,
+//       });
+//     },
+//     onError: (error) => {
+//       toast(error.response?.data?.message || "Failed to add todo", {
+//         position: "top-center",
+//         autoClose: 2000,
+//         theme: "dark",
+//         transition: Bounce,
+//       });
+//     },
+//   });
+
+//   const form = useForm({
+//     defaultValues: {
+//       title: "",
+//       description: "",
+//     },
+//     onSubmit: ({ value }) => {
+//       mutation.mutate(value);
+//       form.reset();
+//     },
+//   });
+
+//   return (
+//     <div
+//       className={`mb-8 p-6 rounded-2xl backdrop-blur-sm ${
+//         darkMode
+//           ? "bg-gray-800/50 border border-gray-700"
+//           : "bg-white/80 shadow-xl border border-white/20"
+//       }`}
+//     >
+//       <form
+//         onSubmit={(e) => {
+//           e.preventDefault();
+//           form.handleSubmit();
+//         }}
+//         className="flex gap-3 flex-col"
+//       >
+//         <form.Field
+//           name="title"
+//           validators={{
+//             onChange: ({ value }) =>
+//               !value ? "A title is required" : undefined,
+//           }}
+//         >
+//           {(field) => (
+//             <>
+//               <input
+//                 type="text"
+//                 placeholder="Add a new todo..."
+//                 className={`flex-1 px-4 py-3 rounded-xl border-none outline-none transition-all duration-200 ${
+//                   darkMode
+//                     ? "bg-gray-700 text-white placeholder-gray-400 focus:bg-gray-600"
+//                     : "bg-gray-50 text-gray-900 placeholder-gray-500 focus:bg-white focus:shadow-md"
+//                 }`}
+//                 name={field.name}
+//                 value={field.state.value}
+//                 onBlur={field.handleBlur}
+//                 onChange={(e) => field.handleChange(e.target.value)}
+//               />
+//               <FieldInfo field={field} />
+//             </>
+//           )}
+//         </form.Field>
+
+//         <form.Field
+//           name="description"
+//           validators={{
+//             onChange: ({ value }) =>
+//               !value ? "A description is required" : undefined,
+//           }}
+//         >
+//           {(field) => (
+//             <>
+//               <textarea
+//                 placeholder="Add a new description..."
+//                 className={`flex-1 px-4 py-3 rounded-xl border-none outline-none transition-all duration-200 ${
+//                   darkMode
+//                     ? "bg-gray-700 text-white placeholder-gray-400 focus:bg-gray-600"
+//                     : "bg-gray-50 text-gray-900 placeholder-gray-500 focus:bg-white focus:shadow-md"
+//                 }`}
+//                 name={field.name}
+//                 value={field.state.value}
+//                 onBlur={field.handleBlur}
+//                 onChange={(e) => field.handleChange(e.target.value)}
+//               />
+//               <FieldInfo field={field} />
+//             </>
+//           )}
+//         </form.Field>
+
+//         <AddButton darkMode={darkMode} />
+//       </form>
+//     </div>
+//   );
+// };
+
+// export default AddTodoInput;

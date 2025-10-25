@@ -2,6 +2,8 @@
 import TodoItem from '../todo/TodoItem';
 
 const TodoContainer = ({ todo, onToggleTodo, onDeleteTodo, darkMode, index }) => {
+  //console.log(todo);
+  
   return (
     <div 
       className={`border-b last:border-b-0 ${
@@ -12,6 +14,7 @@ const TodoContainer = ({ todo, onToggleTodo, onDeleteTodo, darkMode, index }) =>
       }}
     >
       <TodoItem 
+        id= {todo._id}
         todo={todo} 
         onToggleTodo={onToggleTodo}
         onDeleteTodo={onDeleteTodo}

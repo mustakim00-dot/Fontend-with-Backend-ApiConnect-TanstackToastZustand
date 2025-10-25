@@ -1,5 +1,4 @@
 
-import React from 'react';
 
 const FilterTab = ({ isActive, onClick, label, darkMode }) => {
   return (
@@ -22,3 +21,6 @@ const FilterTab = ({ isActive, onClick, label, darkMode }) => {
 };
 
 export default FilterTab;
+
+//FilterTab-FilterTabs-TodoActions-TodoApp
+//TodoList for output-ui

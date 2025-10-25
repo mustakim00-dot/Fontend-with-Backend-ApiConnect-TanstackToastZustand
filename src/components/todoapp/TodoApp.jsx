@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import { useFilter } from '../../hooks/useFilter';
 import AddTodoInput from '../input/AddTodoInput';
 import TodoActions from '../todo/TodoActions';
 import TodoList from '../todo/TodoList';
@@ -16,7 +17,8 @@ const TodoApp = ({ onAddTodo}) => {
     { id: 3, text: 'Deploy to Production', completed: false },
     { id: 4, text: 'Celebrate Success! 🎉', completed: false }
   ]);
-  const [filter, setFilter] = useState('all');
+  //const [filter, setFilter] = useState('all');
+  const {filter, setFilter} = useFilter((state) => state);
 
   // Load theme preference
   useEffect(() => {
@@ -70,7 +72,8 @@ const TodoApp = ({ onAddTodo}) => {
   return (
     <>
       {/* Add CSS animations */}
-      <style jsx>{`
+      {/* jsx */}
+      <style>{`
         @keyframes slideIn {
           from {
             opacity: 0;
@@ -128,16 +131,14 @@ const TodoApp = ({ onAddTodo}) => {
           <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
 
           <div className="space-y-8">
-          
-              {/* Input Section */}
-              <div className="animate-float">
-                <AddTodoInput onAddTodo={addTodo} darkMode={darkMode} />
-              </div>
-              {/* Add Button */}
-              {/* <div>
+            {/* Input Section */}
+            <div className="animate-float">
+              <AddTodoInput onAddTodo={addTodo} darkMode={darkMode} />
+            </div>
+            {/* Add Button */}
+            {/* <div>
                 <AddButton />
               </div> */}
-            
 
             {/* onClick={handleSubmit} disabled={!inputValue.trim()} */}
             {/* Main Content Card */}
@@ -156,6 +157,7 @@ const TodoApp = ({ onAddTodo}) => {
                   onClearCompleted={clearCompleted}
                   hasCompleted={todos.some((todo) => todo.completed)}
                   darkMode={darkMode}
+                  id={todos._id}
                 />
 
                 <div
