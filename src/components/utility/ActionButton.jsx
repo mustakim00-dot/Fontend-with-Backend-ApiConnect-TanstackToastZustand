@@ -9,6 +9,7 @@ import EditTodoInput from "../input/EditTodoInput";
 import ModalContent from "../modals/ModalContent";
 import ModalHeader from "../modals/ModalHeader";
 import Modals from "../modals/Modals";
+import { useEditTodo } from "../../hooks/useEditTodo";
 // import { Modal } from "../../modal/Modal";
 // import { ModalFooter } from "../../modal/ModalFooter";
 // import { ModalHeader } from "../../modal/ModalHeader";
@@ -37,7 +38,9 @@ const ActionButton = ({
 
   const variantClasses = variants[variant] || variants.primary;
   //const [open, setOpen] = useState(false);
-  const { onOpen} = useShowModal();
+  const { onOpen} = useShowModal(); // Zustand hook
+  const {setEditTodoId} = useEditTodo(); // Zustand hook
+
   const formModal = useModal();
 
   const mutation = useMutation({
@@ -63,6 +66,7 @@ const ActionButton = ({
   const handleAction = ( )=> {
     if(actionType === "edit"){
       onOpen();
+      setEditTodoId(id);
       // setOpen(true);
     } else if (actionType === "delete"){
       //alert(`Delete action clicked!${id}`);
@@ -106,16 +110,7 @@ const ActionButton = ({
         </button>
       </div>
 
-      <Modals>
-        <ModalHeader>
-          <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
-            Edit Todo input
-          </h3>
-        </ModalHeader>
-        <ModalContent>
-          <EditTodoInput />
-        </ModalContent>
-      </Modals>
+      
 
       {/* isOpen={open} onClose={() => setOpen(false)} */}
       {/* onSubmit={handleSubmit} */}

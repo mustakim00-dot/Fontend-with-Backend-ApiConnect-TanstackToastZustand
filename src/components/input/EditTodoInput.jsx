@@ -3,6 +3,8 @@ import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { Bounce, toast } from "react-toastify";
 import { api } from "../../api/ApiConnect";
+import { useEditTodo } from "../../hooks/useEditTodo";
+import { useTodos } from "../../hooks/useTodos";
 import { queryClient } from "../../main";
 import AddButton from "./AddButton";
 
@@ -19,6 +21,14 @@ function FieldInfo({ field }) {
 const EditTodoInput = ({ onAddTodo, darkMode }) => {
   const [inputValue, setInputValue] = useState("");
   const [isFocused, setIsFocused] = useState(false);
+
+  const {editId} = useEditTodo(); // Zustand hook
+  const todos = useTodos((state) => state.todos); // Zustand hook
+  const todo = todos.find((t) => t._id === editId); // Zustand hook
+console.log("editId", editId);
+console.log("todos",todos);
+console.log("todo",todo);
+
 
   const mutation = useMutation({
     mutationFn: (newTodo) => api.post("/todos", newTodo),
@@ -67,10 +77,11 @@ const EditTodoInput = ({ onAddTodo, darkMode }) => {
 
   const form = useForm({
     defaultValues: {
-      title: "",
-      description: "",
+      title: todo?.title,
+      description: todo?.description,
     },
     onSubmit: ({ value }) => {
+      if(!editId) return;
       mutation.mutate(value);
       //console.log(value);
       //console.log(mutation.data.data);
@@ -97,6 +108,15 @@ const EditTodoInput = ({ onAddTodo, darkMode }) => {
     },
   });
 
+  // useEffect(() => {
+  //   if (todo) {
+  //     form.setFieldValue("title", todo.title);
+  //     form.setFieldValue("description", todo.description);
+  //   }
+  // },[todo])
+
+  // const { Field } = form;
+
   return (
     <div className="relative">
       <div
@@ -107,6 +127,10 @@ const EditTodoInput = ({ onAddTodo, darkMode }) => {
         } ${isFocused ? "ring-4 ring-purple-500/30 shadow-2xl" : "shadow-lg"}`}
       >
         {/* From Field */}
+        {/* {!todo ? ( <p className="text-center text-gray-400 py-4">
+            ⚠️ Select a todo to edit
+          </p> ) : ()} */}
+
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -206,6 +230,7 @@ const EditTodoInput = ({ onAddTodo, darkMode }) => {
 
           <AddButton className=" px-[100px] py-[18px]" title="Edit Task" />
         </form>
+
         {/* <AddButton onClick={handleSubmit} disabled={!inputValue.trim()} /> */}
       </div>
     </div>

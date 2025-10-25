@@ -1,6 +1,10 @@
         
 import { PencilLine, Trash2 } from 'lucide-react';
 import { useState } from 'react';
+import EditTodoInput from '../input/EditTodoInput';
+import ModalContent from '../modals/ModalContent';
+import ModalHeader from '../modals/ModalHeader';
+import Modals from '../modals/Modals';
 import TodoCheckbox from '../todo/TodoCheckbox';
 import TodoText from '../todo/TodoText';
 import ActionButton from '../utility/ActionButton';
@@ -81,6 +85,18 @@ const TodoItem = ({ todo, onToggleTodo, onDeleteTodo, darkMode,id }) => {
             />
           </svg> */}
         </ActionButton>
+
+        <Modals>
+          <ModalHeader>
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+              Edit Todo input
+            </h3>
+          </ModalHeader>
+          <ModalContent>
+            <EditTodoInput todo={todo} darkMode={darkMode}/>
+          </ModalContent>
+        </Modals>
+
       </div>
 
       {isHovered && (
