@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Bounce, toast } from "react-toastify";
 import { api } from "../../api/ApiConnect";
 import { useEditTodo } from "../../hooks/useEditTodo";
+import { useShowModal } from "../../hooks/useShowModal";
 import { useTodos } from "../../hooks/useTodos";
 import { queryClient } from "../../main";
 import AddButton from "./AddButton";
@@ -22,19 +23,21 @@ const EditTodoInput = ({ onAddTodo, darkMode }) => {
   const [inputValue, setInputValue] = useState("");
   const [isFocused, setIsFocused] = useState(false);
 
+  const { onClose } = useShowModal(); // Zustand hook
   const {editId} = useEditTodo(); // Zustand hook
   const todos = useTodos((state) => state.todos); // Zustand hook
   const todo = todos.find((t) => t._id === editId); // Zustand hook
-console.log("editId", editId);
-console.log("todos",todos);
-console.log("todo",todo);
+//console.log("editId", editId);
+//console.log("todos",todos);
+//console.log("todo",todo);
 
 
   const mutation = useMutation({
-    mutationFn: (newTodo) => api.post("/todos", newTodo),
+    mutationFn: (updatedTodo) => api.patch(`/todos/${editId}`, updatedTodo),
     onSuccess: (res) => {
       // Invalidate and refetch
       queryClient.invalidateQueries({ queryKey: ["todos"] });
+      onClose();
       toast(res.data.message || "Todo added successfully!", {
         position: "top-center",
         autoClose: 2000,
@@ -81,7 +84,7 @@ console.log("todo",todo);
       description: todo?.description,
     },
     onSubmit: ({ value }) => {
-      if(!editId) return;
+      // if(!editId) return;
       mutation.mutate(value);
       //console.log(value);
       //console.log(mutation.data.data);
